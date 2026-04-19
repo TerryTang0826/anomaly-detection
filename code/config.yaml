@@ -1,0 +1,94 @@
+﻿app:
+  title: "YOLOv8 分场景智能识别系统"
+  default_scene: "水域"
+  default_rule_window_seconds: 10
+  default_rule_cooldown_seconds: 30
+
+scenes:
+  水域:
+    model_path: "models/water/weights/best.pt"
+    class_names:
+      0: rod
+      1: swimmer
+      2: person
+    rules:
+      - name: fishing_detected
+        display_name: "疑似钓鱼"
+        overlay_text: "FISHING"
+        description: "10秒窗口内同时检测到 person 和 rod 达 3 秒以上"
+        type: all
+        labels: ["person", "rod"]
+        window_seconds: 10
+        trigger_seconds: 3
+        cooldown_seconds: 30
+      - name: swimming_detected
+        display_name: "疑似游泳"
+        overlay_text: "SWIMMING"
+        description: "10秒窗口内持续检测到 swimmer 3 秒以上"
+        type: all
+        labels: ["swimmer"]
+        window_seconds: 10
+        trigger_seconds: 3
+        cooldown_seconds: 20
+
+  林地:
+    model_path: "models/last/last.pt"
+    class_names:
+      0: person
+      1: rod
+      2: swim
+      3: fire
+      4: smoke
+    rules:
+      - name: fishing_detected
+        display_name: "疑似钓鱼"
+        overlay_text: "FISHING"
+        description: "10秒窗口内同时检测到 person 和 rod 达 3 秒以上"
+        type: all
+        labels: ["person", "rod"]
+        window_seconds: 10
+        trigger_seconds: 3
+        cooldown_seconds: 30
+      - name: swimming_detected
+        display_name: "疑似游泳"
+        overlay_text: "SWIMMING"
+        description: "10秒窗口内持续检测到 swim 3 秒以上"
+        type: all
+        labels: ["swim"]
+        window_seconds: 10
+        trigger_seconds: 3
+        cooldown_seconds: 20
+      - name: fire_risk
+        display_name: "火情风险"
+        overlay_text: "FIRE_RISK"
+        description: "10秒窗口内检测到 fire 或 smoke 2 秒以上"
+        type: any
+        labels: ["fire", "smoke"]
+        window_seconds: 10
+        trigger_seconds: 2
+        cooldown_seconds: 20
+
+  工地:
+    model_path: "models/construction2/construction2.pt"
+    rules:
+      - name: no_helmet
+        display_name: "未戴安全帽"
+        overlay_text: "NO_HELMET"
+        description: "10秒窗口内 helmet 数量小于 human 数量达 3 秒以上"
+        type: count_compare
+        label_a: "helmet"
+        label_b: "human"
+        operator: "<"
+        min_b: 1
+        window_seconds: 10
+        trigger_seconds: 3
+        cooldown_seconds: 20
+      - name: fire_risk
+        display_name: "火情风险"
+        overlay_text: "FIRE_RISK"
+        description: "10秒窗口内检测到 fire 或 smoke 2 秒以上"
+        type: any
+        labels: ["fire", "smoke"]
+        window_seconds: 10
+        trigger_seconds: 2
+        cooldown_seconds: 20

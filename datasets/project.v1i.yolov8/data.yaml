@@ -1,0 +1,13 @@
+train: ../train/images
+val: ../valid/images
+test: ../test/images
+
+nc: 5
+names: ['0', '1', '2', '3', '4']
+
+roboflow:
+  workspace: -3heh5
+  project: project-bco9p
+  version: 1
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/-3heh5/project-bco9p/dataset/1

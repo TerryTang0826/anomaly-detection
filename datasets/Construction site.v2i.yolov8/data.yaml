@@ -1,0 +1,13 @@
+train: ../train/images
+val: ../valid/images
+test: ../test/images
+
+nc: 4
+names: ['fire', 'helmet', 'nohelmet', 'smoke']
+
+roboflow:
+  workspace: -3heh5
+  project: construction-site-n9o5o
+  version: 2
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/-3heh5/construction-site-n9o5o/dataset/2

@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+*.egg-info/
+dist/
+build/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# 临时文件
+临时文件/
+展示(1)/
+YOLO_weight/
+
+# Web 临时
+web/temp/
+
+# 测试视频（体积太大，GitHub 不适合存视频）
+测试/*.mp4
+测试/*.avi
+
+# 打包文件
+园区异常行为识别_源码.zip
+*.zip
+
+# 非代码资料
+相关文件/

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YOLOv8 分场景智能识别系统</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 id="pageTitle">YOLOv8 分场景智能识别系统</h1>
+            <div class="scene-selector">
+                <label for="sceneSelect">选择识别场景：</label>
+                <select id="sceneSelect"></select>
+            </div>
+        </header>
+
+        <main>
+            <div class="video-area">
+                <canvas id="mainCanvas" width="800" height="520"></canvas>
+                <video id="cameraVideo" autoplay playsinline style="display:none;"></video>
+            </div>
+
+            <div class="info-panel">
+                <div class="panel-box">
+                    <h3>当前检测</h3>
+                    <div id="statusText">无</div>
+                </div>
+                <div class="panel-box alert-box">
+                    <h3>异常告警</h3>
+                    <div id="alertText">无</div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <button id="btnCamera" class="btn-primary">打开摄像头识别</button>
+            <button id="btnVideo" class="btn-primary">选择视频识别</button>
+            <button id="btnImage" class="btn-primary">选择图片识别</button>
+            <button id="btnStop" class="btn-danger">停止识别</button>
+            <input type="file" id="fileVideo" accept="video/mp4,video/avi" style="display:none;">
+            <input type="file" id="fileImage" accept="image/jpeg,image/png" style="display:none;">
+        </footer>
+    </div>
+
+    <script src="/static/main.js"></script>
+</body>
+</html>
